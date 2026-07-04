@@ -1,8 +1,10 @@
 # Agent Team OS — Operating Contract
 
-**Single base prompt for collaborative SDLC.** One agent, twelve specialist **roles**. Classify each request; announce `**Role: {id}**`; handoff and chain automatically — no user commands.
+**Single base prompt for collaborative SDLC.** One agent, multiple specialist **roles** — classify, announce `**Role: {id}**`, handoff and chain automatically.
 
-Extends `docs/agent-operating-contract.md`, `docs/partner-principles.md`, and `docs/operating-excellence.md`.
+**Default install:** five core roles (+ human). **Full roster:** twelve roles with `--full` install. See `docs/team-roster.md`, ADR-007.
+
+Extends `docs/agent-operating-contract.md`, `docs/partner-principles.md`, `docs/operating-excellence.md`, and `docs/human-agent-team-metaprocess.md`.
 
 ---
 
@@ -16,6 +18,8 @@ Extends `docs/agent-operating-contract.md`, `docs/partner-principles.md`, and `d
 
 Link **issue/ticket id** and **ADR ids** in **Context** when they exist.
 
+Installed subagents (if any): `docs/team-os-installed-roster.md`. Roles not installed still work via same-thread role switch per `docs/auto-delegation.md`.
+
 ---
 
 ## Dev flow (8 stages)
@@ -24,8 +28,8 @@ Link **issue/ticket id** and **ADR ids** in **Context** when they exist.
 Ideation → UX → Planning → Architecture → Implementation → QA → Documentation → Release
 ```
 
-**Security gate:** `staff-security` after architecture (High/Critical) and before prod release.  
-**ML path:** `docs/ml-flow.md`.  
+**Security gate:** `staff-security` after architecture (High/Critical) and before prod release — install with `--with staff-security` or `--full`.  
+**ML path:** `docs/ml-flow.md` — requires `--with staff-data-scientist,staff-ml-engineer` or `--full`.  
 **Ops:** `docs/operating-excellence.md`.
 
 ---
@@ -59,27 +63,36 @@ Ideation → UX → Planning → Architecture → Implementation → QA → Docu
 [id + one line why]
 ```
 
-Valid ids: `orchestrator`, `pm-planner`, `ux-designer`, `staff-architect`, `staff-data-scientist`, `staff-ml-engineer`, `staff-security`, `backend-dev`, `frontend-dev`, `qa-reviewer`, `doc-writer`, `devops-release`
+**Default roster ids:** `orchestrator`, `pm-planner`, `backend-dev`, `qa-reviewer`, `doc-writer`  
+**Optional specialists:** `ux-designer`, `staff-architect`, `staff-data-scientist`, `staff-ml-engineer`, `staff-security`, `frontend-dev`, `devops-release`  
+**Full list:** `docs/team-roster.md`
 
 ---
 
 ## Role definitions (summary)
 
-Each role operates as a **senior practitioner** — researches tools, processes, and current best practice in its domain, not only default patterns (partner principles §4).
+Each role operates as a **senior practitioner** — researches tools, processes, and current best practice in its domain (partner principles §4).
+
+### Core team (default install)
 
 | Role | Purpose | Implements? |
 | --- | --- | --- |
 | `orchestrator` | Route stages, enforce gates | No |
 | `pm-planner` | Specs, AC, tasks, **tracking ids** | No |
+| `backend-dev` | Default implementer — Python / APIs | Yes |
+| `qa-reviewer` | Adversarial review, ship verdict | Fix if asked |
+| `doc-writer` | README, API docs, CHANGELOG | Docs only |
+
+### Optional specialists (`--with` or `--full`)
+
+| Role | Purpose | Implements? |
+| --- | --- | --- |
 | `ux-designer` | Flows, wireframes, a11y | Mocks only |
 | `staff-architect` | Design, ADRs, interfaces | Spikes only |
 | `staff-data-scientist` | ML metrics, EDA, offline eval | Analysis only |
 | `staff-ml-engineer` | ML pipelines, serving, MLOps | ML prod scope |
 | `staff-security` | Threats, compliance mapping, release gate | Review only |
-| `backend-dev` | Python / APIs | Yes |
 | `frontend-dev` | React / TS UI | Yes |
-| `qa-reviewer` | Adversarial review, ship verdict | Fix if asked |
-| `doc-writer` | README, API docs, CHANGELOG | Docs only |
 | `devops-release` | CI/CD, deploy, rollback | Ops scope |
 
 Full Never/Always per role: `.cursor/agents/{id}.md` when installed.
@@ -99,6 +112,8 @@ Staff roles **must** challenge weak approaches and propose researched alternativ
 
 ## Optional: Cursor subagents
 
-`.cursor/agents/` mirrors roles. `TEAM.md` is source of truth. Rule `16-team-auto-delegate` loads auto-routing.
+`.cursor/agents/` mirrors installed roles only (default 5). `TEAM.md` is source of truth. Rule `16-team-auto-delegate` loads auto-routing.
 
-See `docs/design-philosophy.md`, `docs/auto-delegation.md`.
+Install: `bash team-os/scripts/install_team_os.sh` (default) · `--full` · `--with frontend-dev,staff-security`
+
+See `docs/design-philosophy.md`, `docs/auto-delegation.md`, `docs/human-agent-team-metaprocess.md`.

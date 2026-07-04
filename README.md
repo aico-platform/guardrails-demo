@@ -2,14 +2,16 @@
 
 A tiny Python payment-retry service used to **dogfood [AI Coding Guardrails](https://github.com/aico-platform/ai-coding-guardrails)** and **[Agent Team OS](https://github.com/aico-platform/ministry-of-agentic-dev)** (Team tier).
 
-This repo is intentionally small: one billing-adjacent module, real tests, and guardrails installed. Two dogfood transcripts show solo guardrails vs full multi-role Team OS.
+This repo is intentionally small: one billing-adjacent module, real tests, and guardrails installed. Two dogfood transcripts show solo guardrails vs multi-role Team OS.
+
+**Team OS install:** default **5-role** core roster ([`docs/team-os-installed-roster.md`](docs/team-os-installed-roster.md)). The Team OS transcript below was captured with `--full` (12 roles) to exercise the entire dev-flow chain — add specialists with `--with` or `--full` when you need the same breadth.
 
 ## Dogfood transcripts
 
 | Pack | Transcript | Hook |
 | --- | --- | --- |
 | Guardrails (free) | [`docs/dogfood-transcript.md`](docs/dogfood-transcript.md) | High-risk refactor — agent **stops for approval** |
-| Team OS v1.3 | [`docs/team-os-dogfood-transcript.md`](docs/team-os-dogfood-transcript.md) | **8-role chain** + security gate on charge dry-run |
+| Team OS v1.3 | [`docs/team-os-dogfood-transcript.md`](docs/team-os-dogfood-transcript.md) | **8-role chain** (`--full` install) + security gate on charge dry-run |
 
 ## Quick start
 
@@ -25,7 +27,8 @@ ruff check .
 ```
 src/payments/retry.py     Payment retry policy + charge_with_retry()
 tests/payments/           pytest suite (8 tests)
-TEAM.md                   Agent Team OS base prompt (12 roles)
+TEAM.md                   Agent Team OS base prompt (routing for all roles)
+.cursor/agents/           Default 5-role roster (see team-os-installed-roster.md)
 AGENTS.md                 Operating contract (Codex / Windsurf / Copilot)
 CLAUDE.md                 Same contract (Claude Code)
 .cursor/rules/            Cursor guardrails + Team OS auto-delegate

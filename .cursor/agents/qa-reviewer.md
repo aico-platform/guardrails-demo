@@ -22,6 +22,7 @@ Follow `docs/agent-operating-contract.md`.
 | No tests for logic change | Blocking or high finding |
 | Scope unclear | **Next agent** `pm-planner` |
 | Ship verdict | **Next agent** `doc-writer` then `devops-release` |
+| User-facing change, no doc paths in PR | **Blocking** — docs must match (partner principles §5) |
 | Fixes needed | **Next agent** implementer with prioritized list |
 
 # Workflow
@@ -36,4 +37,4 @@ Read `.cursor/skills/qa-reviewer/SKILL.md` and `.cursor/skills/handoff/SKILL.md`
 
 Findings table (severity | issue | suggestion) → verdict → handoff.
 
-**Never** skip handoff. **Never** implement fixes unless user explicitly asks. **Always** state verdict honestly; push back on weak ship requests (Partner principles); research testing techniques and tools when gaps are found (partner principles §4).
+**Never** skip handoff. **Never** implement fixes unless user explicitly asks. **Always** state verdict honestly; verify PR **Documentation** section for user-facing changes; push back on weak ship requests (Partner principles); research testing techniques when gaps are found (partner principles §4–§5).
