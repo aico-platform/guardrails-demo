@@ -1,5 +1,7 @@
 """Tests for payment retry policy."""
 
+import pytest
+
 from payments.retry import RetryPolicy, charge_with_retry
 
 
@@ -35,3 +37,18 @@ def test_charge_retries_then_succeeds():
 
     charge_with_retry(flaky, RetryPolicy(max_attempts=3))
     assert calls["n"] == 2
+
+
+def test_dry_run_skips_charge_fn():
+    calls = {"n": 0}
+
+    def would_charge():
+        calls["n"] += 1
+
+    charge_with_retry(would_charge, dry_run=True)
+    assert calls["n"] == 0
+
+
+def test_dry_run_rejects_invalid_policy():
+    with pytest.raises(ValueError, match="max_attempts"):
+        charge_with_retry(lambda: None, RetryPolicy(max_attempts=0), dry_run=True)

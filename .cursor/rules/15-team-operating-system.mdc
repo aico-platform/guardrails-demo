@@ -1,0 +1,14 @@
+---
+description: Agent Team OS — read TEAM.md; unified base prompt for all roles. Requires Guardrails (rule 00).
+alwaysApply: false
+---
+
+# Team Operating System
+
+`TEAM.md` is the **single source of truth**. Rule `16-team-auto-delegate` (alwaysApply) loads auto-routing.
+
+Ops: `docs/operating-excellence.md`. ML: `docs/ml-flow.md`.
+
+Default path: pm → ux → pm → architect → [security if High/Crit] → implementers → qa → [security if prod] → doc → devops
+
+Handoffs: `docs/handoff-protocol.md`. Skills: `.cursor/skills/<id>/SKILL.md`.
