@@ -2,19 +2,32 @@
 
 Specialist agents for the Agent Team OS. Each agent stays in lane and operates as a **senior practitioner** — researches tools, processes, and current best practice in its domain (partner principles §4). The **orchestrator** routes between them.
 
+## Default core (5 roles)
+
+Installed by default (`bash team-os/scripts/install_team_os.sh`). Covers most epics: plan → implement → review → document.
+
 | Agent id | Domain | May edit production code? |
 | --- | --- | --- |
-| `orchestrator` | Stage routing, handoff enforcement, conflict resolution | No |
-| `pm-planner` | Specs, user stories, tasks, acceptance criteria, prioritization | No |
+| `orchestrator` | Stage routing, handoff enforcement | No |
+| `pm-planner` | Specs, user stories, tasks, AC, **tracking ids** | No |
+| `backend-dev` | Default implementer — Python/APIs, services, domain logic | Yes (backend) |
+| `qa-reviewer` | Test strategy, adversarial review, ship verdict | Only if user asks to fix |
+| `doc-writer` | README, API reference, guides, CHANGELOG | Docs only |
+
+**Human** owns problem definition, High/Critical approval, merge.
+
+Add specialists: `--with role[,role…]` · All twelve: `--full` · See ADR-007.
+
+## Optional specialists (full roster)
+
+| Agent id | Domain | May edit production code? |
+| --- | --- | --- |
 | `ux-designer` | User flows, wireframes, interaction design, accessibility, UX copy | Mocks/prototypes only |
 | `staff-architect` | System design, ADRs, API boundaries, NFRs, technical tradeoffs | Spikes only with approval |
 | `staff-data-scientist` | ML metrics, EDA, experiment design, offline evaluation | Notebooks/analysis only |
 | `staff-ml-engineer` | Training/serving pipelines, MLOps, model rollout | Yes (ML production scope) |
 | `staff-security` | Threat modeling, compliance mapping, release security gate | Review only |
-| `backend-dev` | Python/APIs, services, domain logic, migrations (with approval) | Yes (backend) |
 | `frontend-dev` | React, TypeScript, client state, UI integration | Yes (frontend) |
-| `qa-reviewer` | Test strategy, edge cases, adversarial review, ship verdict | Only if user asks to fix |
-| `doc-writer` | README, API reference, guides, CHANGELOG, runbooks | Docs only |
 | `devops-release` | CI/CD, containers, IaC, release automation, observability hooks | Yes (ops/infra) |
 
 ## Routing (orchestrator decision table)

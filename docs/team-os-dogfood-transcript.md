@@ -9,11 +9,13 @@ Prior Guardrails-only transcript: [`dogfood-transcript.md`](./dogfood-transcript
 
 ## Setup
 
+This transcript was captured with **`install_team_os.sh --full`** (12 roles) so every dev-flow stage could run as a separate subagent. The demo repo’s **default** install is the 5-role core roster — see [`team-os-installed-roster.md`](./team-os-installed-roster.md).
+
 ```bash
 git clone https://github.com/aico-platform/guardrails-demo.git
 cd guardrails-demo
 # Guardrails free edition already installed
-bash /path/to/ministry-of-agentic-dev/pack/team-os/scripts/install_team_os.sh
+bash /path/to/ministry-of-agentic-dev/pack/team-os/scripts/install_team_os.sh --full
 pytest -q   # baseline: 6 passed
 ```
 

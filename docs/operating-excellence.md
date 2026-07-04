@@ -9,8 +9,9 @@ Extends Guardrails (`docs/compliance-levels.md`) and Team OS (`docs/dev-flow.md`
 | Pillar | Artifact | Primary role |
 | --- | --- | --- |
 | **Decisions** | `docs/adr/` | `staff-architect`, `pm-planner` |
-| **Docs** | README, CHANGELOG, runbooks, API docs | `doc-writer` |
+| **Docs & UX** | README, site, CHANGELOG, `docs/doc-freshness.md` | `doc-writer`, `ux-designer` |
 | **Tracking** | GitHub Issues / Projects or Linear | `pm-planner`, `orchestrator` |
+| **Tooling context** | `docs/tooling-context.md` | pm-planner, all roles (handoff ids) |
 | **Security & compliance** | Policy, risk level, compliance level | `staff-security`, Guardrails rule 04 |
 
 ## 1. ADRs
@@ -19,16 +20,19 @@ Extends Guardrails (`docs/compliance-levels.md`) and Team OS (`docs/dev-flow.md`
 - Required for non-trivial architecture and irreversible product decisions
 - Handoffs link ADR ids; PRs mention `ADR-NNN` in description
 
-## 2. Documentation
+## 2. Documentation & UX (always current)
+
+Standard: `docs/doc-freshness.md` (from pack `docs/doc-freshness.md`).
 
 | Type | Location | When updated |
 | --- | --- | --- |
-| User-facing | README, QUICKSTART | Every release |
-| Engineering | `docs/adr/`, architecture notes | Design changes |
+| User-facing | README, QUICKSTART, **site/landing** | Same PR as behavior change |
+| Engineering | `docs/adr/`, architecture notes | Design / process changes |
 | Ops | Runbooks, rollback | `devops-release` |
-| Agent contract | `AGENTS.md`, `TEAM.md`, `docs/*.md` | Pack upgrades |
+| Agent contract | `AGENTS.md`, `TEAM.md`, `docs/*.md` | Pack / role changes |
+| Onboarding | `tooling-context`, integrations | Tool or org change |
 
-`doc-writer` owns user-facing docs; **must match shipped behavior**.
+`doc-writer` + `ux-designer`: **must match shipped behavior**; seamless install/onboarding paths. PR **Documentation** section required (CI gate).
 
 ## 3. Tracking (GitHub or Linear)
 
@@ -39,7 +43,9 @@ Extends Guardrails (`docs/compliance-levels.md`) and Team OS (`docs/dev-flow.md`
 3. PR title/body: `Fixes #123` or `Refs LIN-456`
 4. `pm-planner` creates or updates tracking item at ideation; `doc-writer` closes loop in CHANGELOG
 
-No custom runtime — use `gh` CLI, GitHub UI, or Linear MCP when available.
+No custom runtime — use `gh` CLI, GitHub UI, Linear MCP, or org MCP when configured in IDE.
+
+**Onboarding:** `bash scripts/init.sh` generates `docs/tooling-context.md` (company, project, active tools). Baseline profiles: `docs/integrations/baseline/`. See ADR-005 / `pack/integrations/README.md`.
 
 **Epic issue template:** `.github/ISSUE_TEMPLATE/epic.md` (when installed from pack).
 
