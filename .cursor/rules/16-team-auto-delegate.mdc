@@ -1,0 +1,19 @@
+---
+description: >-
+  Team OS auto-delegation — read TEAM.md; classify, route, chain roles without
+  user picking agents. Requires TEAM.md installed.
+alwaysApply: true
+---
+
+# Team auto-delegation
+
+Read **`TEAM.md`** as single source of truth on every user message.
+
+1. Classify → announce `**Role: {id}**`
+2. Handoff → immediately continue as **Next role**
+3. Never ask user to run `/team-start` or pick agents
+4. Link issue # and ADR refs in **Context** when relevant
+
+Stop only for approval gates, blocking questions, or completion.
+
+Optional subagents in `.cursor/agents/` must match `TEAM.md`.

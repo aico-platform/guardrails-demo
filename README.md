@@ -1,8 +1,15 @@
 # guardrails-demo
 
-A tiny Python payment-retry service used to **dogfood [AI Coding Guardrails](https://github.com/aico-platform/ai-coding-guardrails)**.
+A tiny Python payment-retry service used to **dogfood [AI Coding Guardrails](https://github.com/aico-platform/ai-coding-guardrails)** and **[Agent Team OS](https://github.com/aico-platform/ministry-of-agentic-dev)** (Team tier).
 
-This repo is intentionally small: one billing-adjacent module, real tests, and the free guardrails pack installed. The [`docs/dogfood-transcript.md`](docs/dogfood-transcript.md) file captures what happens when an agent follows the contract on real tasks here.
+This repo is intentionally small: one billing-adjacent module, real tests, and guardrails installed. Two dogfood transcripts show solo guardrails vs full multi-role Team OS.
+
+## Dogfood transcripts
+
+| Pack | Transcript | Hook |
+| --- | --- | --- |
+| Guardrails (free) | [`docs/dogfood-transcript.md`](docs/dogfood-transcript.md) | High-risk refactor — agent **stops for approval** |
+| Team OS v1.3 | [`docs/team-os-dogfood-transcript.md`](docs/team-os-dogfood-transcript.md) | **8-role chain** + security gate on charge dry-run |
 
 ## Quick start
 
@@ -17,11 +24,23 @@ ruff check .
 
 ```
 src/payments/retry.py     Payment retry policy + charge_with_retry()
-tests/payments/           pytest suite (4 tests)
+tests/payments/           pytest suite (8 tests)
+TEAM.md                   Agent Team OS base prompt (12 roles)
 AGENTS.md                 Operating contract (Codex / Windsurf / Copilot)
 CLAUDE.md                 Same contract (Claude Code)
-.cursor/rules/            Cursor guardrails
-docs/                     Shared standards + dogfood transcript
+.cursor/rules/            Cursor guardrails + Team OS auto-delegate
+docs/                     Standards, ADRs, dogfood transcripts
+```
+
+## Dry-run example
+
+Preview retry policy without calling the billing function:
+
+```python
+from payments.retry import RetryPolicy, charge_with_retry
+
+charge_with_retry(lambda: bill_customer(), RetryPolicy(max_attempts=3), dry_run=True)
+# validates policy; charge_fn never runs
 ```
 
 ## Try the guardrails yourself
